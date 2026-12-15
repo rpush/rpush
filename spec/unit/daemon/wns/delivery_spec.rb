@@ -55,6 +55,11 @@ describe Rpush::Daemon::Wns::Delivery do
       perform
     end
 
+    it 'logs that the access token was updated without logging the token' do
+      perform
+      expect(logger).to have_received(:info).with("[MyApp] WNS access token updated: expires = #{app.access_token_expiration}")
+    end
+
     it 'uses the PostRequest factory for creating the request' do
       expect(Rpush::Daemon::Wns::PostRequest).to receive(:create).with(notification, "dummy_access_token")
       perform
