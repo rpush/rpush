@@ -50,6 +50,24 @@ describe Rpush::Daemon::Apnsp8::Delivery do
       end
     end
 
+    context 'with a 200 response' do
+      let(:app) { double(bundle_id: 'MY BUNDLE ID', name: 'MyApp') }
+      let(:notification1) { double('Notification 1', id: 1, device_token: 'a' * 64, data: {}, as_json: {}) }
+      let(:notification2) { double('Notification 2', id: 2, device_token: 'b' * 64, data: {}, as_json: {}) }
+
+      before do
+        allow(http2_client).to receive(:check_for_error)
+        allow(http_request).to receive(:on).with(:headers).and_yield(':status' => '200')
+        allow(http_request).to receive(:on).with(:close).and_yield
+      end
+
+      it 'logs that each notification was delivered without logging the device token' do
+        delivery.perform
+        expect(logger).to have_received(:info).with('[MyApp] 1 sent successfully')
+        expect(logger).to have_received(:info).with('[MyApp] 2 sent successfully')
+      end
+    end
+
     context 'with an HTTP2 client that raises Errno::ECONNRESET' do
       before do
         allow(http2_client).to receive(:call_async).and_raise(Errno::ECONNRESET)

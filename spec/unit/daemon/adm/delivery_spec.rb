@@ -51,7 +51,7 @@ describe Rpush::Daemon::Adm::Delivery do
 
     it 'logs that the notification was delivered' do
       allow(response).to receive_messages(body: JSON.dump('registrationID' => 'xyz'))
-      expect(logger).to receive(:info).with("[MyApp] #{notification.id} sent to xyz")
+      expect(logger).to receive(:info).with("[MyApp] #{notification.id} sent successfully")
       perform
     end
 
@@ -122,6 +122,7 @@ describe Rpush::Daemon::Adm::Delivery do
       expect(delivery).to receive(:mark_retryable).with(notification, now)
 
       perform
+      expect(logger).to have_received(:info).with("[MyApp] ADM access token updated: expires = #{app.access_token_expiration}")
     end
 
     it 'should log the error and stop retrying if new access token can\'t be retrieved' do

@@ -45,7 +45,7 @@ describe Rpush::Daemon::Fcm::Delivery do
     end
 
     it 'logs that the notification was delivered' do
-      expect(logger).to receive(:info).with("[MyApp] #{notification.id} sent to 1")
+      expect(logger).to receive(:info).with("[MyApp] #{notification.id} sent successfully")
       perform
     end
   end
