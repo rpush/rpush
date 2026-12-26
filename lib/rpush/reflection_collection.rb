@@ -2,14 +2,19 @@ module Rpush
   class ReflectionCollection
     class NoSuchReflectionError < StandardError; end
 
-    REFLECTIONS = [
-      :apns_feedback, :notification_enqueued, :notification_delivered,
-      :notification_failed, :notification_will_retry,
-      :fcm_delivered_to_recipient, :fcm_failed_to_recipient, :fcm_canonical_id, :fcm_invalid_device_token,
-      :error, :adm_canonical_id, :adm_failed_to_recipient, :wns_invalid_channel,
-      :ssl_certificate_will_expire, :ssl_certificate_revoked,
-      :notification_id_will_retry, :notification_id_failed
+    # Keep registrations in existing initializers working even though the
+    # current delivery backends no longer emit these reflections.
+    LEGACY_REFLECTIONS = [
+      :apns_feedback, :fcm_failed_to_recipient, :fcm_canonical_id,
+      :ssl_certificate_will_expire, :ssl_certificate_revoked, :notification_id_will_retry
     ]
+
+    REFLECTIONS = [
+      :notification_enqueued, :notification_delivered, :notification_failed,
+      :notification_will_retry, :notification_id_failed,
+      :fcm_delivered_to_recipient, :fcm_invalid_device_token,
+      :error, :adm_canonical_id, :adm_failed_to_recipient, :wns_invalid_channel
+    ] + LEGACY_REFLECTIONS
 
     DEPRECATIONS = {}
 

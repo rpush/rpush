@@ -114,7 +114,9 @@ n.data = {
 n.save!
 ```
 
-You should also implement the [ssl_certificate_will_expire](https://github.com/rpush/rpush/wiki/Reflection-API) reflection to monitor when your certificate is due to expire.
+Use the `notification_id_failed` reflection to handle APNs delivery failures.
+It receives the app, notification ID, status code and failure reason.
+See the [initializer template](lib/generators/templates/rpush.rb) for examples.
 
 ##### Safari Push Notifications
 
@@ -451,7 +453,7 @@ This will run RSpec against all versions of Rails.
 You need to specify a `BUNDLE_GEMFILE` pointing to the gemfile before running the normal test command:
 
 ```
-BUNDLE_GEMFILE=gemfiles/rails_6.0.gemfile rspec spec/unit/apns_feedback_spec.rb
+BUNDLE_GEMFILE=gemfiles/rails_6.0.gemfile rspec spec/unit/reflection_collection_spec.rb
 ```
 
 ##### Multiple database adapter support
