@@ -37,12 +37,6 @@ end
 
 Rpush.reflect do |on|
 
-  # Called with a Rpush::Apns::Feedback instance when feedback is received
-  # from the APNs that a notification has failed to be delivered.
-  # Further notifications should not be sent to the device.
-  # on.apns_feedback do |feedback|
-  # end
-
   # Called when a notification is queued internally for delivery.
   # The internal queue for each app runner can be inspected:
   #
@@ -60,8 +54,8 @@ Rpush.reflect do |on|
   # on.notification_failed do |notification|
   # end
 
-  # Called when the notification delivery failed and only the notification ID
-  # is present in memory.
+  # Called when APNs rejects a notification. The callback receives the app,
+  # notification ID, status code and failure reason.
   # on.notification_id_failed do |app, notification_id, error_code, error_description|
   # end
 
@@ -71,52 +65,13 @@ Rpush.reflect do |on|
   # on.notification_will_retry do |notification|
   # end
 
-  # Called when a notification will be retried and only the notification ID
-  # is present in memory.
-  # on.notification_id_will_retry do |app, notification_id, retry_after|
-  # end
-
-  # Called for each recipient which successfully receives a notification. This
-  # can occur more than once for the same notification when there are multiple
-  # recipients.
+  # Called when FCM accepts the notification for its device token.
   # on.fcm_delivered_to_recipient do |notification|
-  # end
-
-  # Called for each recipient which fails to receive a notification. This
-  # can occur more than once for the same notification when there are multiple
-  # recipients. (do not handle invalid device tokens here)
-  # on.fcm_failed_to_recipient do |notification, error|
-  # end
-
-  # Called for each recipient which successfully receives a notification. This
-  # can occur more than once for the same notification when there are multiple
-  # recipients.
-  # on.fcm_delivered_to_recipient do |notification, device_token|
-  # end
-
-  # Called for each recipient which fails to receive a notification. This
-  # can occur more than once for the same notification when there are multiple
-  # recipients. (do not handle invalid device tokens here)
-  # on.fcm_failed_to_recipient do |notification, error, device_token|
-  # end
-
-  # Called when the FCM returns a canonical device token.
-  # You will need to replace old_id with canonical_id in your records.
-  # on.fcm_canonical_id do |old_id, canonical_id|
   # end
 
   # Called when the FCM returns a failure that indicates an invalid device token.
   # You will need to delete the device_token from your records.
   # on.fcm_invalid_device_token do |app, error, device_token|
-  # end
-
-  # Called when an SSL certificate will expire within 1 month.
-  # Implement on.error to catch errors raised when the certificate expires.
-  # on.ssl_certificate_will_expire do |app, expiration_time|
-  # end
-
-  # Called when an SSL certificate has been revoked.
-  # on.ssl_certificate_revoked do |app, error|
   # end
 
   # Called when the ADM returns a canonical registration ID.
